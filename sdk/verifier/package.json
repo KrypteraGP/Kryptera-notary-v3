@@ -1,0 +1,17 @@
+{
+  "name": "@kryptera/customs-verifier",
+  "version": "1.0.0",
+  "description": "Zero-dependency cryptographic verifier and adapters for Kryptera Pulse Protocol (Notary v3)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": { "kryptera-verify": "./dist/cli.js" },
+  "exports": {
+    ".": "./dist/index.js",
+    "./mcp": "./dist/adapters/mcp.js",
+    "./fetch": "./dist/adapters/fetch.js",
+    "./guard": "./dist/adapters/guard.js"
+  },
+  "engines": { "node": ">=20.0.0" },
+  "license": "MIT"
+}
