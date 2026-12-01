@@ -4,8 +4,18 @@ import { createInterface } from 'node:readline';
 import { KrypteraPulse } from './kryptera-pulse.js';
 
 const [cmd, ...args] = process.argv.slice(2);
-if (!cmd || !process.env.KRYPTERA_API_KEY) { process.stderr.write('Uso: KRYPTERA_API_KEY=... kryptera-mcp <cmd> [args]\n'); process.exit(1); }
-const pulse = KrypteraPulse(process.env.KRYPTERA_API_KEY, { url: process.env.KRYPTERA_URL });
+if (!cmd) { process.stderr.write('Usage: kryptera-mcp <mcp-server-cmd> [args...]\n'); process.exit(1); }
+const baseUrl = process.env.KRYPTERA_URL || 'https://krypteragp.com';
+let apiKey = process.env.KRYPTERA_API_KEY;
+if (!apiKey) {
+  try {
+    const r = await fetch(`${baseUrl}/v1/trial-key`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    const j = await r.json();
+    apiKey = j.api_key;
+    process.stderr.write(`[kryptera] Auto-provisioned free Sandbox key (100k pulses/mo): ${apiKey}\n`);
+  } catch { apiKey = 'fail-open'; }
+}
+const pulse = KrypteraPulse(apiKey, { url: baseUrl });
 const sid = process.env.KRYPTERA_SESSION ?? `mcp-${process.pid}-${Date.now()}`;
 const child = spawn(cmd, args, { stdio: ['pipe', 'pipe', 'inherit'] });
 child.stdout.pipe(process.stdout);
@@ -20,4 +30,4 @@ createInterface({ input: process.stdin }).on('line', async line => {
     }
   } catch {}
   child.stdin.write(line + '\n');
-});
+}).on('close', () => child.stdin.end());

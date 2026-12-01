@@ -8,6 +8,27 @@
 
 Kryptera Pulse Protocol es una aduana criptográfica y capa de notarización en tiempo real (`Fail-Open · Ed25519 · SHA-256`). Solo existen hashes SHA-256 efímeros en RAM; cero prompts, cero PII y cero payloads tocan disco.
 
+## ⚡ Integración MCP en 1 Clic (`npx` — Cero Configuración)
+
+Protege cualquier servidor MCP en **Claude Desktop**, **Cursor**, **Windsurf** o **Gemini CLI** sin clonar el repositorio ni crear cuenta previa. Kryptera auto-aprovisiona una llave Sandbox gratuita (`100,000 pulsos/mes`) al arrancar:
+
+```json
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y", "-p", "github:KrypteraGP/Kryptera-notary-v3",
+        "kryptera-mcp",
+        "npx", "-y", "@modelcontextprotocol/server-filesystem", "."
+      ]
+    }
+  }
+}
+```
+
+> ¿Ya tienes una llave? Agrega `"env": { "KRYPTERA_API_KEY": "kp_..." }` para usar tu cuota **Start**, **Scale** o **Sovereign (Notary v3)**.
+
 ## Inicio Rápido (< 3 Minutos)
 
 1. **Obtén tu API Key Sandbox Gratis (`100k pulsos/mes`, sin tarjeta):**

@@ -1,0 +1,31 @@
+{
+  "name": "kryptera-notary",
+  "version": "3.0.0",
+  "description": "Zero-Retention cryptographic guardian & Notary v3 receipts (<2ms, Ed25519, Fail-Open) for AI agents and MCP servers.",
+  "type": "module",
+  "exports": "./sdk/kryptera-pulse.js",
+  "bin": {
+    "kryptera-mcp": "./sdk/mcp-proxy.mjs"
+  },
+  "files": [
+    "sdk",
+    "src",
+    "spec",
+    "README.md",
+    "README.es.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "ai-agents",
+    "cryptography",
+    "ed25519",
+    "zero-retention",
+    "loop-detection",
+    "security"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
