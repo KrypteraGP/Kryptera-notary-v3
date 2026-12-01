@@ -8,9 +8,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
       - name: Verify RFC-001 test vectors
-        run: node sdk/verifier/dist/cli.js selfcheck spec/vectors-v3.json
+        run: node sdk/verifier/src/cli.js selfcheck spec/vectors-v3.json
       - name: Audit session receipts (if present)
         run: |
           if [ -f receipts/session.json ]; then
-            node sdk/verifier/dist/cli.js chain receipts/session.json --jwks https://krypteragp.com
+            node sdk/verifier/src/cli.js chain receipts/session.json --jwks https://krypteragp.com/.well-known/kryptera-jwks.json
           fi
