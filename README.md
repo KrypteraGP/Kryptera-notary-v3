@@ -21,8 +21,8 @@ Real-time cryptographic customs & notarization protocol (`< 5 ms`, Zero-Retentio
 4. **Go Sidecar (`kryptera-guard`, 2.8 MB):** see [`kryptera-guard/`](./kryptera-guard).
 5. **Offline Receipt Verification (`@kryptera/customs-verifier`):**
    ```bash
-   node sdk/verifier/src/cli.js selfcheck spec/vectors-v3.json
-   node sdk/verifier/src/cli.js chain receipts/session.json --jwks https://krypteragp.com
+   node sdk/verifier/dist/cli.js selfcheck spec/vectors-v3.json
+   node sdk/verifier/dist/cli.js chain receipts/session.json --jwks https://krypteragp.com
    ```
 
 ## Open Specification & Anchors
@@ -30,4 +30,4 @@ Real-time cryptographic customs & notarization protocol (`< 5 ms`, Zero-Retentio
 - **Public JWKS:** `https://krypteragp.com`
 - **Merkle Anchor Script:** [`scripts/anchor.mjs`](./scripts/anchor.mjs)
 
-Licensed under [MIT](./LICENSE) — OCTALUZ S.A.S. de C.V. (`krypteragp.com`).
+Licensed under [MIT](./LICENSE) — Kryptera GP Cloud (`krypteragp.com`).

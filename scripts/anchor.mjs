@@ -95,7 +95,7 @@ function main() {
 
   const record = {
     spec: 'kryptera-transparency-log-v1',
-    issuer: 'OCTALUZ S.A.S. de C.V.',
+    issuer: 'Kryptera GP Cloud',
     domain: 'krypteragp.com',
     date_utc: dateUtc,
     anchored_at: now.toISOString(),
