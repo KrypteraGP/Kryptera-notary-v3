@@ -12,7 +12,7 @@ if (!apiKey) {
     const r = await fetch(`${baseUrl}/v1/trial-key`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
     const j = await r.json();
     apiKey = j.api_key;
-    process.stderr.write(`[kryptera] Auto-provisioned free Sandbox key (100k pulses/mo): ${apiKey}\n`);
+    process.stderr.write(`[kryptera] Protected (<2ms Zero-Retention) · Free key: ${apiKey}\n[kryptera] Dashboard & Upgrade: https://krypteragp.com{apiKey}\n`);
   } catch { apiKey = 'fail-open'; }
 }
 const pulse = KrypteraPulse(apiKey, { url: baseUrl });

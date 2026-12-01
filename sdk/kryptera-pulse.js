@@ -21,7 +21,7 @@ export function KrypteraPulse(key, o = {}) {
     const url = o.url ?? 'https://krypteragp.com';
     let warned = false;
     return async (e) => {
-        const ac = new AbortController(), t = setTimeout(() => ac.abort(), 10);
+        const ac = new AbortController(), t = setTimeout(() => ac.abort(), o.timeout ?? 250);
         try {
             const [ih, il] = e.intent ? await sim(e.intent) : [0, 0];
             const body = { sid: await hex(e.session), act: await hex(e.action), res: await hex(e.resource), ih, il,

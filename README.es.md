@@ -27,6 +27,12 @@ Protege cualquier servidor MCP en **Claude Desktop**, **Cursor**, **Windsurf** o
 }
 ```
 
+
+Ejecuta la demo en vivo de detección de bucles en 3 segundos (sin registro):
+```bash
+node demo.mjs
+```
+
 > ¿Ya tienes una llave? Agrega `"env": { "KRYPTERA_API_KEY": "kp_..." }` para usar tu cuota **Start**, **Scale** o **Sovereign (Notary v3)**.
 
 ## Inicio Rápido (< 3 Minutos)

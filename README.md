@@ -27,6 +27,12 @@ Wrap any MCP server in **Claude Desktop**, **Cursor**, **Windsurf**, or **Gemini
 }
 ```
 
+
+Run the 3-second live loop-detection demo (no signup required):
+```bash
+node demo.mjs
+```
+
 > Already have a key? Add `"env": { "KRYPTERA_API_KEY": "kp_..." }` to use your **Start**, **Scale**, or **Sovereign (Notary v3)** quota.
 
 ## Quickstart (< 3 Minutes)
