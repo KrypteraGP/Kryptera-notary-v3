@@ -9,14 +9,14 @@ Ecosistema: [Kryptera GP Cloud](https://krypteragp.com)
 
 ## Inicio rápido — 1 línea (MCP)
 
-Antepón `npx -y kryptera-advisor --wrap` al comando de tu servidor MCP. El mismo bloque sirve en **Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`~/.cursor/mcp.json`) y **Windsurf** (`~/.codeium/windsurf/mcp_config.json`), en Windows, macOS y Linux:
+Antepón `npx -y @krypteragp/advisor --wrap` al comando de tu servidor MCP. El mismo bloque sirve en **Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`~/.cursor/mcp.json`) y **Windsurf** (`~/.codeium/windsurf/mcp_config.json`), en Windows, macOS y Linux:
 
 ```json
 {
   "mcpServers": {
     "filesystem": {
       "command": "npx",
-      "args": ["-y", "kryptera-advisor", "--wrap", "npx", "-y", "@modelcontextprotocol/server-filesystem", "/ruta/al/proyecto"],
+      "args": ["-y", "@krypteragp/advisor", "--wrap", "npx", "-y", "@modelcontextprotocol/server-filesystem", "/ruta/al/proyecto"],
       "env": { "WORKSPACE_ROOT": "/ruta/al/proyecto" }
     }
   }
@@ -28,7 +28,7 @@ Funciona igual con `postgres`, `sqlite`, `github`, etc. — no se modifica ni el
 ## Inicio rápido — HTTP (Python, Go, Rust, cURL)
 
 ```bash
-npx -y kryptera-advisor --http            # escucha en 127.0.0.1:4040
+npx -y @krypteragp/advisor --http            # escucha en 127.0.0.1:4040
 ```
 
 ```bash

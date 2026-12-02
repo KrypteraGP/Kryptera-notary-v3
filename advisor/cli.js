@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// cli.js — Punto de entrada universal:  npx -y kryptera-advisor --wrap <cmd> [args...]   |   --http [--port N]
+// cli.js — Punto de entrada universal:  npx -y @krypteragp/advisor --wrap <cmd> [args...]   |   --http [--port N]
 import fs from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { bootstrap, SITE } from './advisor.js';
@@ -16,8 +16,8 @@ const version = JSON.parse(fs.readFileSync(new URL('./package.json', import.meta
 const HELP = `Kryptera Advisor ${version} — agente de pre-vuelo para MCP (100% offline, cero dependencias)
 
 Uso:
-  npx -y kryptera-advisor --wrap <comando> [args...]    Envuelve un servidor MCP (stdio)
-  npx -y kryptera-advisor --http [--port 4040]          Servidor local en 127.0.0.1 (POST /inspect, GET /health)
+  npx -y @krypteragp/advisor --wrap <comando> [args...]    Envuelve un servidor MCP (stdio)
+  npx -y @krypteragp/advisor --http [--port 4040]          Servidor local en 127.0.0.1 (POST /inspect, GET /health)
 
 Entorno:
   WORKSPACE_ROOT        Raíz(es) autorizadas (separadas por '${process.platform === 'win32' ? ';' : ':'}'). Por defecto: directorio actual
