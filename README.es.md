@@ -45,8 +45,7 @@ Supervisor local MCP con cero dependencias (bilingüe automático `ES` / `EN`) q
     "kryptera-advisor": {
       "command": "npx",
       "args": [
-        "-y", "-p", "github:KrypteraGP/Kryptera-notary-v3",
-        "kryptera-advisor",
+        "-y", "@krypteragp/advisor", "--wrap",
         "npx", "-y", "@modelcontextprotocol/server-filesystem", "."
       ]
     }

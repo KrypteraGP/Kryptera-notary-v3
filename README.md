@@ -45,8 +45,7 @@ Zero-dependency local MCP supervisor (`EN` / `ES` automatic) that inspects tool 
     "kryptera-advisor": {
       "command": "npx",
       "args": [
-        "-y", "-p", "github:KrypteraGP/Kryptera-notary-v3",
-        "kryptera-advisor",
+        "-y", "@krypteragp/advisor", "--wrap",
         "npx", "-y", "@modelcontextprotocol/server-filesystem", "."
       ]
     }
