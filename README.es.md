@@ -8,6 +8,8 @@
 
 Kryptera Pulse Protocol es una aduana criptográfica y capa de notarización en tiempo real (`Fail-Open · Ed25519 · SHA-256`). Solo existen hashes SHA-256 efímeros en RAM; cero prompts, cero PII y cero payloads tocan disco.
 
+> 📦 **Paquete oficial en npm:** [`@krypteragp/advisor`](https://npmjs.com) — Ejecución directa: `npx -y @krypteragp/advisor --wrap <comando-mcp>`
+
 ## ⚡ Integración MCP en 1 Clic (`npx` — Cero Configuración)
 
 Protege cualquier servidor MCP en **Claude Desktop**, **Cursor**, **Windsurf** o **Gemini CLI** sin clonar el repositorio ni crear cuenta previa. Kryptera auto-aprovisiona una llave Sandbox gratuita (`100,000 pulsos/mes`) al arrancar:

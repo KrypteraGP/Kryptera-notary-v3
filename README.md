@@ -2,11 +2,13 @@
 
 🌐 **English** | [Español](./README.es.md)
 
-[![License: MIT](https://shields.io)](./LICENSE) [![Latency](https://shields.io)]() [![Zero-Retention](https://shields.io)]()
+[[![npm](https://shields.io)](https://npmjs.com) ![License: MIT](https://shields.io)](./LICENSE) [![Latency](https://shields.io)]() [![Zero-Retention](https://shields.io)]()
 
 **Stop infinite loops, duplicate tool calls, and MCP drift in AI agent swarms in `< 2 ms` — without ever reading your prompts.**
 
 Kryptera Pulse Protocol is a real-time cryptographic customs and notarization layer (`Fail-Open · Ed25519 · SHA-256`). Only ephemeral SHA-256 hashes exist in RAM; zero prompts, zero PII, and zero payloads ever touch disk.
+
+> 📦 **Official npm package:** [`@krypteragp/advisor`](https://npmjs.com) — Instant run: `npx -y @krypteragp/advisor --wrap <mcp-cmd>`
 
 ## ⚡ 1-Click MCP Integration (`npx` — Zero Config)
 
