@@ -35,11 +35,33 @@ node demo.mjs
 
 > Already have a key? Add `"env": { "KRYPTERA_API_KEY": "kp_..." }` to use your **Start**, **Scale**, or **Sovereign (Notary v3)** quota.
 
+## 🛡️ Kryptera Advisor — Local MCP Pre-Flight Firewall (Free Shadow Mode)
+
+Zero-dependency local MCP supervisor (`EN` / `ES` automatic) that inspects tool calls before execution to prevent destructive file overwrites, path traversal, SQL drops, and concurrent swarm cascades (`100% offline`, zero payloads sent to cloud).
+
+```json
+{
+  "mcpServers": {
+    "kryptera-advisor": {
+      "command": "npx",
+      "args": [
+        "-y", "-p", "github:KrypteraGP/Kryptera-notary-v3",
+        "kryptera-advisor",
+        "npx", "-y", "@modelcontextprotocol/server-filesystem", "."
+      ]
+    }
+  }
+}
+```
+
+- **Free Shadow Mode:** Works out-of-the-box with zero configuration.
+- **Active Enforcement Mode:** Place your signed `Kryptera.lic` (Ed25519 — included in **Sovereign** or standalone at [krypteragp.com](https://krypteragp.com)) to block risky actions before execution. Full guide: [`advisor/README.md`](./advisor/README.md).
+
 ## Quickstart (< 3 Minutes)
 
 1. **Get a Free Sandbox API Key (`100k pulses/mo`, no card):**
 ```bash
-curl -sX POST https://krypteragp.com/v1/trial-key
+curl -sX POST https://api.://krypteragp.com/v1/trial-key
 ```
 2. **MCP Transparent Proxy (0 deps):**
 ```bash
@@ -55,7 +77,7 @@ const safeTool = guard('transfer', async (input) => executeTransfer(input));
 5. **Offline Receipt Verification (`@kryptera/customs-verifier`):**
 ```bash
 node sdk/verifier/src/cli.js selfcheck spec/vectors-v3.json
-node sdk/verifier/src/cli.js chain receipts/session.json --jwks https://krypteragp.com/.well-known/kryptera-jwks.json
+node sdk/verifier/src/cli.js chain receipts/session.json --jwks https://api.://krypteragp.com/.well-known/kryptera-jwks.json
 ```
 
 ## Why Kryptera?
@@ -65,7 +87,7 @@ node sdk/verifier/src/cli.js chain receipts/session.json --jwks https://kryptera
 
 ## Open Specification & Trust Anchors
 - **Protocol Spec:** [`spec/RFC-001.md`](./spec/RFC-001.md) & [`spec/vectors-v3.json`](./spec/vectors-v3.json)
-- **Public JWKS:** `https://krypteragp.com/.well-known/kryptera-jwks.json` | **Agent Trust:** `https://krypteragp.com/.well-known/agent-trust.json`
+- **Public JWKS:** `https://api.://krypteragp.com/.well-known/kryptera-jwks.json` | **Agent Trust:** `https://api.://krypteragp.com/.well-known/agent-trust.json`
 - **Merkle Anchor:** [`scripts/anchor.mjs`](./scripts/anchor.mjs)
 
-Licensed under [MIT](./LICENSE) — **Kryptera GP Cloud** ([krypteragp.com](https://krypteragp.com)).
+Licensed under [MIT](./LICENSE) — **Kryptera GP Cloud** ([krypteragp.com](https://api.://krypteragp.com)).

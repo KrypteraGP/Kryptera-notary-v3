@@ -1,0 +1,32 @@
+{
+  "name": "kryptera-advisor",
+  "version": "1.0.0",
+  "description": "Kryptera Advisor \u2014 agente de pre-vuelo zero-install y supervisor de enjambres para MCP. 100% offline, cero dependencias.",
+  "type": "module",
+  "bin": {
+    "kryptera-advisor": "./cli.js"
+  },
+  "main": "./advisor.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "cli.js",
+    "advisor.js",
+    "i18n.js",
+    "sandbox.js",
+    "license.js",
+    "state-store.js",
+    "mcp-proxy.js",
+    "server.js",
+    "Dockerfile",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "start:http": "node cli.js --http"
+  },
+  "homepage": "https://krypteragp.com",
+  "license": "UNLICENSED",
+  "private": false
+}
