@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kryptera GP Cloud — Pulse Protocol (Notary v3)</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/tw.css"><link rel="stylesheet" href="/base.css?v=4">
+</head>
+<body class="font-sans antialiased relative">
+<div id="kp-bg-img" aria-hidden="true"></div><canvas id="kp-gen" class="fixed inset-0 pointer-events-none z-0"></canvas><div class="kp-geo-bg" aria-hidden="true"></div>
+<div class="kp-3d-floor" aria-hidden="true"></div>
+<div class="kp-solar-halo" aria-hidden="true"></div>
+<header class="border-b border-emerald-400/40 bg-black/65 backdrop-blur-md sticky top-0 z-30">
+  <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between text-sm md:text-base font-mono">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#00ffa3]"></span>
+      <span class="font-bold tracking-wider text-lg md:text-2xl text-white">KRYPTERA<span class="text-amber-400">.GP</span></span>
+      
+    </div>
+    <div class="flex items-center gap-4 text-zinc-200">
+      <a href="#pricing" data-i18n="nav_plans" class="hover:text-amber-300">Planes</a><button id="lang" class="px-2 py-0.5 rounded border border-emerald-400/50 text-emerald-300 hover:bg-emerald-400/10 cursor-pointer">EN</button>
+      <a href="/.well-known/agent-trust.json" target="_blank" rel="noopener" class="px-2.5 py-1 rounded border border-amber-400/50 bg-amber-400/15 text-amber-300">JWKS / Trust</a>
+    </div>
+  </div>
+</header>
+<main class="max-w-5xl mx-auto px-5 relative z-10">
+<section class="py-20 text-center">
+  <div class="kp-hud-frame rounded-xl p-8 md:p-10">
+    <h1 data-i18n="hero_t" class="text-4xl md:text-6xl font-light tracking-tight leading-tight text-white">Frena bucles y colisiones en tus agentes de IA en <span class="text-emerald-400">&lt; 2ms</span>.<br><span class="text-amber-200">Sin leer tus prompts.</span></h1>
+    <p data-i18n="hero_s" class="mt-5 max-w-2xl mx-auto text-zinc-300 text-base md:text-lg">Infraestructura criptográfica Zero-Retention de autoría, orden e integridad por sesión (Fail-Open · Ed25519). Solo hashes SHA-256 efímeros en RAM; cero payloads en disco.</p>
+    <button id="gen" data-i18n="btn_gen" class="mt-8 kp-cta text-black font-bold px-8 py-3.5 rounded-xl cursor-pointer">Generar API Key Gratis</button>
+    <div id="out" class="mt-7 hidden text-left max-w-2xl mx-auto"><pre id="snip" class="p-4 rounded-xl text-sm overflow-x-auto"></pre><button id="cp" data-i18n="btn_cp" class="mt-2.5 text-xs font-mono text-amber-300 cursor-pointer">Copiar comando cURL →</button></div>
+  </div>
+</section>
+<section class="py-10">
+  <div class="flex items-center justify-between mb-3"><div class="flex gap-2 text-xs font-mono" id="tabs"></div><span class="hidden sm:inline text-xs font-mono text-emerald-300">SHA-256 · JCS · EdDSA</span></div>
+  <pre id="code" class="p-5 rounded-xl text-sm overflow-x-auto"></pre>
+</section>
+<section id="pricing" class="py-16">
+  <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+    <div><p data-i18n="pr_k" class="text-xs font-mono text-amber-400 uppercase">Escalabilidad Determinista</p><h2 data-i18n="pr_t" class="text-2xl md:text-3xl font-normal tracking-tight text-white mt-1">Precios</h2></div>
+    <label class="text-sm text-zinc-200 flex items-center gap-2 px-3.5 py-2 rounded-lg border border-amber-400/45 bg-black/65 cursor-pointer"><input type="checkbox" id="yr" class="accent-amber-400"><span data-i18n="yr_lbl">Anual <span class="text-emerald-400 font-mono text-xs">(2 meses gratis)</span></span></label>
+  </div>
+  <div id="plans" class="grid md:grid-cols-4 gap-4"></div>
+</section>
+<div id="advisor" class="c kp-gold-border p-5 md:p-6 mt-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+  <div>
+    <div class="text-xs font-mono uppercase text-emerald-300" data-i18n="adv_badge">Kryptera Advisor · Modo Sombra Gratis · Incluido en Sovereign</div>
+    <p class="text-sm text-zinc-200 mt-1" data-i18n="adv_s">Supervisor MCP local (<code class="text-emerald-300">npx -y @krypteragp/advisor</code>). Adquiere la licencia anual independiente (Ed25519) sin plan Sovereign.</p>
+  </div>
+  <button id="adv_buy" data-i18n="adv_btn" class="kp-cta text-black font-bold px-5 py-2.5 rounded-xl cursor-pointer whitespace-nowrap text-sm">Licencia Activa ($400 USD + IVA)</button>
+</div>
+<section class="py-14">
+  <div class="c kp-gold-border p-8 md:p-10">
+    <div class="inline-block text-xs font-mono uppercase text-amber-300 border border-amber-400/50 bg-amber-400/15 px-3 py-1 rounded-full mb-4">Tier Sovereign · Evidencia Criptográfica</div>
+    <h2 data-i18n="sov_t" class="text-2xl md:text-3xl font-normal tracking-tight text-white">Sovereign: cumplimiento regulatorio verificable</h2>
+    <p data-i18n="sov_s" class="text-zinc-200 mt-3 leading-relaxed">EU AI Act, ISO 42001 y SOC2 exigen evidencia sin exponer datos. Kryptera nunca almacena prompts ni PII: cada pulso queda firmado con Ed25519 en una cadena de hashes, verificable offline con nuestro JWKS público.</p>
+  </div>
+</section>
+</main>
+<footer class="border-t border-emerald-400/40 py-10 text-center text-sm text-zinc-400 relative z-10 bg-black/65">
+  <a href="#" data-m="priv" data-i18n="f_priv" class="mx-3 hover:text-emerald-400">Privacidad</a><a href="#" data-m="tos" data-i18n="f_tos" class="mx-3 hover:text-emerald-400">Términos</a><a href="#" data-m="id" data-i18n="f_id" class="mx-3 hover:text-emerald-400">Contacto legal</a>
+  <p class="mt-4 font-mono text-xs text-zinc-500">© Kryptera GP Cloud</p>
+</footer>
+<div id="modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50"><div class="c kp-gold-border p-6 max-w-lg w-full"><h3 id="mt" class="font-bold text-lg text-amber-300 mb-3"></h3><p id="mb" class="text-zinc-200 text-sm leading-relaxed"></p><button id="mx" class="mt-5 text-emerald-400 font-mono text-xs uppercase cursor-pointer">Cerrar [ESC]</button></div></div>
+<script src="/gen3d.js" defer></script><script src="/app.js?v=20261208?v=3" defer></script></body></html>
