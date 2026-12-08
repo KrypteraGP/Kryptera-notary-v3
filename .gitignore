@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.bak
+*.bak*
+*.enc
+*.pem
+*.key
+*.tar
+backups/
+.backups-*/
+*.log
+test/.notaries.json
