@@ -1,0 +1,34 @@
+name: Kryptera Public Security & SDK CI
+
+on:
+  push:
+    branches: [main, public-release]
+  pull_request:
+
+jobs:
+  security-and-sdk-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Secret & Private Code Hygiene Gate
+        run: |
+          if git ls-files | grep -E '\.env$|\.bak|\.pem$|\.key$|\.lic$|^src/|^public/'; then
+            echo "ERROR: Sensitive, backup, or private file tracked in public repo"
+            exit 1
+          fi
+          if git grep -I -E "(sk_live_|rk_live_|whsec_|BEGIN PRIVATE KEY)"; then
+            echo "ERROR: Hardcoded secret pattern detected"
+            exit 1
+          fi
+
+      - name: Verify Notary v3 RFC-001 Vectors & Advisor CLI
+        run: |
+          node sdk/verifier/src/cli.js selfcheck spec/vectors-v3.json
+          node --check advisor/cli.js
+          node --check sdk/mcp-proxy.mjs
+          node --check sdk/kryptera-pulse.js

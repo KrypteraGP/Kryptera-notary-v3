@@ -13,3 +13,9 @@ backups/
 .backups-*/
 *.log
 test/.notaries.json
+
+# Private Cloud Backend & local demo scripts
+src/
+public/
+.dockerignore
+demo-video.mjs
