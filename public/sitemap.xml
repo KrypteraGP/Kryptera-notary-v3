@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://krypteragp.com/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+<urlset xmlns="http://sitemaps.org">
+  <url><loc>https://krypteragp.com/</loc></url>
+  <url><loc>https://krypteragp.com/demo.html</loc></url>
+  <url><loc>https://krypteragp.com/docs.html</loc></url>
+  <url><loc>https://krypteragp.com/legal.html</loc></url>
+  <url><loc>https://krypteragp.com</loc></url>
 </urlset>

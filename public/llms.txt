@@ -1,0 +1,9 @@
+# Kryptera GP Cloud — EHRKAN Post-Quantum Membrane & Pulse Protocol
+> Sub-2ms Zero-Retention in-RAM cryptographic membrane (ML-DSA-65 + Ed25519) and BLAKE3 firewall for AI agents.
+
+## Pages
+- Home & Pricing: https://krypteragp.com/
+- Interactive Simulator: https://krypteragp.com/demo.html
+- Quick Integration Docs: https://krypteragp.com/docs.html
+- Legal & CFDI 4.0: https://krypteragp.com/legal.html
+- Public JWKS: https://krypteragp.com/.well-known/agent-trust.json

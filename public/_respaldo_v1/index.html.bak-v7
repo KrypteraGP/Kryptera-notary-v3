@@ -1,0 +1,97 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kryptera GP Cloud — Membrana Postcuántica &amp; Pulse Protocol</title>
+<link rel="icon" type="image/png" href="/kryptera.png">
+<link rel="stylesheet" href="/tw.css"><link rel="stylesheet" href="/base.css?v=5">
+</head>
+<body class="font-sans antialiased relative flex flex-col min-h-screen">
+<div id="kp-bg-img" aria-hidden="true"></div><canvas id="kp-gen" class="fixed inset-0 pointer-events-none z-0"></canvas><div class="kp-geo-bg" aria-hidden="true"></div><div class="kp-solar-halo" aria-hidden="true"></div>
+<header class="border-b border-emerald-400/35 bg-black/75 backdrop-blur-md sticky top-0 z-30">
+  <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between text-xs md:text-sm font-mono">
+    <a href="#inicio" data-nav="inicio" class="flex items-center gap-3 group">
+      <img src="/kryptera.png" alt="Kryptera GP" class="h-10 w-10 object-contain rounded-lg">
+      <span class="font-bold tracking-wider text-lg md:text-xl text-white group-hover:text-emerald-300 transition">KRYPTERA<span class="text-amber-400">.GP</span></span>
+    </a>
+    <nav class="flex items-center gap-3 md:gap-5 text-zinc-200">
+      <a href="#inicio" data-nav="inicio" data-i18n="nav_home" class="hover:text-emerald-300 transition">Inicio</a>
+      <a href="#demo" data-nav="demo" data-i18n="nav_demo" class="hover:text-emerald-300 transition">Demo</a>
+      <a href="#planes" data-nav="planes" data-i18n="nav_plans" class="hover:text-amber-300 transition">Planes</a>
+      <a href="#legal" data-nav="legal" data-i18n="nav_legal" class="hover:text-emerald-300 transition">Legal</a>
+      <button id="lang" class="px-2 py-0.5 rounded border border-emerald-400/50 text-emerald-300 hover:bg-emerald-400/10 cursor-pointer">EN</button>
+      <a href="/.well-known/agent-trust.json" target="_blank" rel="noopener" class="hidden sm:inline-block px-2.5 py-1 rounded border border-amber-400/50 bg-amber-400/15 text-amber-300 hover:bg-amber-400/25">JWKS</a>
+    </nav>
+  </div>
+</header>
+<main class="max-w-5xl mx-auto px-5 relative z-10 flex-1 w-full">
+<section id="view-inicio" data-view="inicio" class="py-12 md:py-16">
+  <div class="kp-hud-frame rounded-xl p-6 md:p-10 text-center">
+    <p data-i18n="hero_k" class="text-xs font-mono uppercase tracking-widest text-emerald-300 mb-3">Membrana Postcuántica EHRKAN · ML-DSA-65 + Ed25519 · Zero-Retention</p>
+    <h1 data-i18n="hero_t" class="text-3xl md:text-5xl font-light tracking-tight leading-tight text-white">Detén bucles y colisiones en tus agentes de IA en <span class="text-emerald-400">&lt; 2ms</span>.<br><span class="text-amber-200">Sin leer tus prompts.</span></h1>
+    <p data-i18n="hero_s" class="mt-4 max-w-2xl mx-auto text-zinc-300 text-sm md:text-base">Seguridad criptográfica en RAM con firmas híbridas postcuánticas (NIST FIPS 204 + Ed25519), radar BLAKE3 y cuarentena anti-inyección.</p>
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+      <button id="gen" data-i18n="btn_gen" class="kp-cta text-black font-bold px-7 py-3 rounded-xl cursor-pointer text-sm">Generar API Key Gratis</button>
+      <a href="#demo" data-nav="demo" data-i18n="btn_demo" class="px-6 py-3 rounded-xl border border-emerald-400/50 bg-black/50 text-emerald-300 hover:bg-emerald-400/15 font-mono text-sm transition">Probar Demo en Vivo →</a>
+    </div>
+    <div id="out" class="mt-6 hidden text-left max-w-2xl mx-auto"><pre id="snip" class="p-4 rounded-xl text-xs md:text-sm overflow-x-auto"></pre><button id="cp" data-i18n="btn_cp" class="mt-2 text-xs font-mono text-amber-300 cursor-pointer">Copiar comando cURL →</button></div>
+  </div>
+  <div class="mt-8 rounded-xl border border-emerald-400/30 bg-black/60 backdrop-blur-md divide-y md:divide-y-0 md:divide-x divide-emerald-400/20 grid grid-cols-1 md:grid-cols-3">
+    <div class="px-5 py-3.5 flex items-center gap-3">
+      <span class="text-xs font-mono text-emerald-400 font-bold">01</span>
+      <div><div class="text-xs font-mono text-white font-medium">ML-DSA-65 + Ed25519</div><p data-i18n="m1_s" class="text-xs text-zinc-400">Firma híbrida postcuántica verificable offline.</p></div>
+    </div>
+    <div class="px-5 py-3.5 flex items-center gap-3">
+      <span class="text-xs font-mono text-emerald-400 font-bold">02</span>
+      <div><div class="text-xs font-mono text-white font-medium">Zero-Copy en RAM</div><p data-i18n="m2_s" class="text-xs text-zinc-400">Radar BLAKE3 sin guardar prompts ni PII.</p></div>
+    </div>
+    <div class="px-5 py-3.5 flex items-center gap-3">
+      <span class="text-xs font-mono text-amber-300 font-bold">03</span>
+      <div><div class="text-xs font-mono text-white font-medium">EU AI Act · SOC2 · ISO</div><p data-i18n="m3_s" class="text-xs text-zinc-400">Cuarentena activa y evidencia auditable.</p></div>
+    </div>
+  </div>
+</section>
+<section id="view-demo" data-view="demo" class="hidden py-10 md:py-14 space-y-8">
+  <div class="c kp-gold-border p-6 md:p-8">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div><p data-i18n="sbx_k" class="text-xs font-mono uppercase text-emerald-300">Simulación Interactiva en Vivo</p><h2 data-i18n="sbx_t" class="text-xl md:text-2xl font-normal text-white mt-0.5">Sandbox: Membrana EHRKAN + Pulse Protocol (&lt; 2ms)</h2></div>
+      <span class="text-xs font-mono text-amber-300 border border-amber-400/40 px-2.5 py-1 rounded">Zero-Retention RAM</span>
+    </div>
+    <p data-i18n="sbx_s" class="text-sm text-zinc-300 mb-4">Ejecuta pulsos simulados paso a paso para observar el filtro postcuántico EHRKAN, la detección determinista de bucles y el bloqueo anti-inyección.</p>
+    <div class="flex flex-wrap gap-2 mb-4">
+      <button data-sbx="ok" data-i18n="sbx_b1" class="px-3.5 py-2 rounded-lg border border-emerald-400/50 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 text-xs font-mono cursor-pointer">1. Pulso limpio (&lt; 2ms)</button>
+      <button data-sbx="loop" data-i18n="sbx_b2" class="px-3.5 py-2 rounded-lg border border-amber-400/50 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 text-xs font-mono cursor-pointer">2. Simular bucle (3x)</button>
+      <button data-sbx="inj" data-i18n="sbx_b3" class="px-3.5 py-2 rounded-lg border border-rose-400/50 bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 text-xs font-mono cursor-pointer">3. Prompt Injection</button>
+      <button id="sbx_rs" class="px-3 py-2 rounded-lg border border-zinc-700 bg-zinc-900/80 text-zinc-300 hover:text-white text-xs font-mono cursor-pointer">Reset</button>
+    </div>
+    <pre id="sbx_out" aria-live="polite" class="p-4 rounded-xl text-xs md:text-sm overflow-x-auto bg-black/85 border border-emerald-400/30 text-emerald-200"></pre>
+  </div>
+  <div class="c p-6">
+    <div class="flex items-center justify-between mb-3"><div class="flex gap-2 text-xs font-mono" id="tabs"></div><span class="hidden sm:inline text-xs font-mono text-emerald-300">ML-DSA-65 · BLAKE3 · Ed25519</span></div>
+    <pre id="code" class="p-4 rounded-xl text-xs md:text-sm overflow-x-auto"></pre>
+  </div>
+</section>
+<section id="view-planes" data-view="planes" class="hidden py-10 md:py-14">
+  <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+    <div><p data-i18n="pr_k" class="text-xs font-mono text-amber-400 uppercase">Escalabilidad Determinista</p><h2 data-i18n="pr_t" class="text-2xl md:text-3xl font-normal text-white mt-1">Planes y Licencias</h2></div>
+    <label class="text-sm text-zinc-200 flex items-center gap-2 px-3.5 py-2 rounded-lg border border-amber-400/45 bg-black/65 cursor-pointer"><input type="checkbox" id="yr" class="accent-amber-400"><span data-i18n="yr_lbl">Anual <span class="text-emerald-400 font-mono text-xs">(2 meses gratis)</span></span></label>
+  </div>
+  <div id="plans" class="grid md:grid-cols-4 gap-4"></div>
+  <div id="advisor" class="c kp-gold-border p-5 mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <div data-i18n="adv_badge" class="text-xs font-mono uppercase text-emerald-300">Kryptera Advisor · Modo Sombra Gratis · Incluido en Sovereign</div>
+      <p data-i18n="adv_s" class="text-sm text-zinc-200 mt-1">Supervisor MCP local (<code class="text-emerald-300">npx -y @krypteragp/advisor</code>). Licencia anual independiente firmada offline.</p>
+    </div>
+    <button id="adv_buy" data-i18n="adv_btn" class="kp-cta text-black font-bold px-5 py-2.5 rounded-xl cursor-pointer whitespace-nowrap text-sm">Licencia Activa ($224 USD + IVA)</button>
+  </div>
+</section>
+<section id="view-legal" data-view="legal" class="hidden py-10 md:py-14 space-y-5">
+  <div class="mb-2"><p class="text-xs font-mono text-amber-400 uppercase">Cumplimiento y Transparencia</p><h2 class="text-2xl md:text-3xl font-normal text-white mt-1">Marco Legal, Zero-Retention y CFDI 4.0</h2></div>
+  <div id="legal_cards" class="grid md:grid-cols-2 gap-4"></div>
+</section>
+</main>
+<footer class="border-t border-emerald-400/35 py-7 text-center text-xs text-zinc-400 relative z-10 bg-black/70">
+  <a href="#legal" data-nav="legal" data-i18n="f_priv" class="mx-3 hover:text-emerald-400">Privacidad</a>
+  <a href="#legal" data-nav="legal" data-i18n="f_tos" class="mx-3 hover:text-emerald-400">Términos y SLA</a>
+  <a href="#legal" data-nav="legal" data-i18n="f_cfdi" class="mx-3 hover:text-emerald-400">CFDI 4.0 y PQC</a>
+  <a href="#legal" data-nav="legal" data-i18n="f_id" class="mx-3 hover:text-emerald-400">Contacto legal</a>
+  <p class="mt-3 font-mono text-zinc-500">© Kryptera GP Cloud · México</p>
+</footer>
+<script src="/gen3d.js" defer></script><script src="/app.js?v=5" defer></script></body></html>

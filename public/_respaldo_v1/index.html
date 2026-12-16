@@ -1,0 +1,128 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kryptera GP Cloud — Membrana Postcuántica</title>
+<link rel="icon" type="image/png" href="/kryptera.png?v=8">
+<link rel="stylesheet" href="/tw.css"><link rel="stylesheet" href="/base.css?v=8">
+</head>
+<body class="font-sans antialiased relative flex flex-col min-h-screen">
+<div id="kp-bg-img" aria-hidden="true"></div>
+<header class="sticky top-0 z-30">
+  <div class="kp-hdr-inner font-mono">
+    <a href="#inicio" data-nav="inicio" class="kp-brand">
+      <img src="/kryptera.png?v=8" alt="Kryptera GP" class="kp-logo">
+      <span class="kp-brand-txt">KRYPTERA<span class="text-amber-400">.GP</span></span>
+    </a>
+    <nav class="kp-nav">
+      <a href="#inicio" data-nav="inicio" data-i18n="nav_home">Inicio</a>
+      <a href="#demo" data-nav="demo" data-i18n="nav_demo">Demo</a>
+      <a href="#docs" data-nav="docs" data-i18n="nav_docs">Docs</a>
+      <a href="#planes" data-nav="planes" data-i18n="nav_plans">Planes</a>
+      <a href="#legal" data-nav="legal" data-i18n="nav_legal">Legal</a>
+      <button id="lang" class="px-2.5 py-1 rounded border border-emerald-400/50 text-emerald-300 text-xs cursor-pointer">EN</button>
+      <a href="/.well-known/agent-trust.json" target="_blank" rel="noopener" class="px-2.5 py-1 rounded border border-amber-400/50 bg-amber-400/15 text-amber-300 text-xs">JWKS</a>
+    </nav>
+  </div>
+</header>
+<main class="max-w-7xl mx-auto px-6 md:px-10 relative z-10 flex-1 w-full text-base md:text-lg">
+<section id="view-inicio" data-view="inicio" class="kp-hero-wrap">
+  <div class="kp-hero-main">
+    <p data-i18n="hero_k" class="kp-hero-k">Blindaje Criptográfico en RAM · Postcuántico · Cero Retención</p>
+    <h1 data-i18n="hero_t" class="kp-hero-t">Detén ciclos infinitos en tus agentes de IA en <span class="text-emerald-400">&lt; 2ms</span>.<br><span class="text-amber-200">Sin inspeccionar tus prompts.</span></h1>
+    <p data-i18n="hero_s" class="kp-hero-s">Protección determinista en memoria volátil con firmas híbridas postcuánticas y bloqueo inmediato contra inyección de instrucciones.</p>
+    <div class="kp-hero-actions">
+      <button id="gen" data-i18n="btn_gen" class="kp-cta kp-btn-fit">Obtener Llave Gratuita</button>
+      <a href="#demo" data-nav="demo" data-i18n="btn_demo" class="kp-btn-sub">Explorar Simulación →</a>
+    </div>
+    <div id="out" class="mt-6 hidden text-left max-w-2xl mx-auto"><pre id="snip" class="p-4 rounded-xl text-xs md:text-sm overflow-x-auto"></pre><button id="cp" data-i18n="btn_cp" class="mt-2 text-xs font-mono text-amber-300 cursor-pointer">Copiar cURL →</button></div>
+  </div>
+  <div class="kp-pillars">
+    <div class="px-5 py-3.5 flex items-center gap-3">
+      <span class="text-xs font-mono text-emerald-400 font-bold">01</span>
+      <div><div class="text-xs font-mono text-white font-medium">ML-DSA-65 + Ed25519</div><p data-i18n="m1_s" class="text-xs text-zinc-400">Doble firma postcuántica comprobable sin conexión.</p></div>
+    </div>
+    <div class="px-5 py-3.5 flex items-center gap-3">
+      <span class="text-xs font-mono text-emerald-400 font-bold">02</span>
+      <div><div class="text-xs font-mono text-white font-medium">Zero-Copy en RAM</div><p data-i18n="m2_s" class="text-xs text-zinc-400">Huellas BLAKE3 efímeras sin guardar datos privados.</p></div>
+    </div>
+    <div class="px-5 py-3.5 flex items-center gap-3">
+      <span class="text-xs font-mono text-amber-300 font-bold">03</span>
+      <div><div class="text-xs font-mono text-white font-medium">EU AI Act · SOC2 · ISO</div><p data-i18n="m3_s" class="text-xs text-zinc-400">Evidencia criptográfica lista para cumplimiento.</p></div>
+    </div>
+  </div>
+</section>
+<section id="view-demo" data-view="demo" class="hidden kp-demo-wrap space-y-8">
+  <div class="kp-demo-block">
+    <p data-i18n="sbx_k" class="text-xs font-mono uppercase text-emerald-300">Laboratorio Interactivo · Membrana EHRKAN + Pulse Protocol</p>
+    <h2 data-i18n="sbx_t" class="text-xl md:text-2xl font-normal text-white mt-1">Simulador Visual en Tiempo Real (&lt; 2ms)</h2>
+    <p data-i18n="sbx_s" class="text-sm text-zinc-300 mt-1 mb-4">Observa cómo cada solicitud atraviesa la membrana postcuántica en RAM antes de recibir un veredicto determinista firmado.</p>
+    <div class="flex flex-wrap gap-2.5 mb-3">
+      <button type="button" data-run="ok" class="px-3.5 py-2 rounded-lg border border-emerald-400/50 bg-emerald-500/15 text-emerald-300 text-xs font-mono cursor-pointer">1. Pulso limpio (&lt; 2ms)</button>
+      <button type="button" data-run="loop" class="px-3.5 py-2 rounded-lg border border-amber-400/50 bg-amber-500/15 text-amber-300 text-xs font-mono cursor-pointer">2. Repetir acción (Bucle 3x)</button>
+      <button type="button" data-run="col" class="px-3.5 py-2 rounded-lg border border-amber-400/50 bg-amber-500/15 text-amber-300 text-xs font-mono cursor-pointer">3. Colisión A2A</button>
+      <button type="button" data-run="drift" class="px-3.5 py-2 rounded-lg border border-rose-400/50 bg-rose-500/15 text-rose-300 text-xs font-mono cursor-pointer">4. Drift MCP no autorizado</button>
+      <button type="button" data-run="inj" class="px-3.5 py-2 rounded-lg border border-rose-400/50 bg-rose-500/15 text-rose-300 text-xs font-mono cursor-pointer">5. Prompt Injection</button>
+      <button type="button" id="rs" class="px-3 py-2 rounded-lg border border-zinc-700 bg-zinc-900/80 text-zinc-300 text-xs font-mono cursor-pointer">Reset</button>
+    </div>
+    <div class="sim-stage" aria-label="Flujo visual EHRKAN y Pulse Engine">
+      <div class="sim-nodes">
+        <div id="sn-agent" class="snode"><b>AI AGENT</b><small id="sn-agent-sub">Tool Call JSON</small></div>
+        <div id="sw-1" class="sim-wire"></div>
+        <div id="sn-ehrkan" class="snode"><b>EHRKAN MEMBRANE</b><small id="sn-ehrkan-sub">ML-DSA-65 · Zero-Copy RAM</small></div>
+        <div id="sw-2" class="sim-wire"></div>
+        <div id="sn-pulse" class="snode"><b>PULSE ENGINE</b><small id="sn-pulse-sub">BLAKE3 · Ed25519</small></div>
+        <div id="sw-3" class="sim-wire"></div>
+        <div id="sn-verdict" class="snode"><b id="sn-verdict-t">VERDICT</b><small id="sn-verdict-sub">Esperando pulso...</small></div>
+      </div>
+      <div class="sim-hud">
+        <span id="hud-step">ESTADO: LISTO PARA SIMULAR</span>
+        <span id="hud-lat">LATENCIA RAM: -- ms · DISCO: 0 BYTES</span>
+      </div>
+    </div>
+    <pre id="sbx_out" aria-live="polite" class="p-4 text-xs md:text-sm overflow-x-auto"></pre>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm text-zinc-300">
+      <span data-i18n="sbx_note">Sandbox gratuito: 15 días y 200,000 pulsos + Kryptera Advisor local en modo observación sin licencia.</span>
+      <a href="#planes" data-nav="planes" class="text-amber-300 font-mono hover:underline">Ver planes y licencia →</a>
+    </div>
+  </div>
+  <div class="kp-demo-code">
+    <div class="flex items-center justify-between mb-3"><div class="flex gap-2 text-xs font-mono" id="tabs"></div><div class="flex items-center gap-3"><span class="hidden sm:inline text-xs font-mono text-emerald-300">ML-DSA-65 · BLAKE3 · Ed25519</span><button type="button" id="cp_code" aria-label="Copiar" class="kp-icon-cp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div>
+    <pre id="code" class="p-4 text-xs md:text-sm overflow-x-auto"></pre>
+  </div>
+</section>
+<section id="view-docs" data-view="docs" class="hidden kp-docs-wrap">
+  <div class="kp-legal-hdr">
+    <p data-i18n="doc_k" class="text-xs font-mono text-emerald-300 uppercase tracking-widest">Guía de Integración Rápida · Empresas y Sistemas</p>
+    <h2 data-i18n="doc_t" class="kp-legal-title">Integra Kryptera GP en menos de 5 minutos</h2>
+    <p data-i18n="doc_s" class="text-zinc-300 mt-3 max-w-2xl">Conecta tus agentes autónomos, servidores MCP o pipelines empresariales mediante API REST, SDK o verificación criptográfica offline sin exponer prompts ni datos privados.</p>
+  </div>
+  <div id="docs_body" class="kp-legal-list"></div>
+</section>
+<section id="view-planes" data-view="planes" class="hidden py-10">
+  <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+    <div><p data-i18n="pr_k" class="text-xs font-mono text-amber-400 uppercase">Suscripciones y Licencias</p><h2 data-i18n="pr_t" class="text-2xl md:text-3xl font-normal text-white mt-1">Planes y Licencia Offline</h2><p data-i18n="pr_ehrkan" class="text-sm text-emerald-300 font-mono mt-1.5">Todos los planes están protegidos de serie por la Membrana Postcuántica EHRKAN (ML-DSA-65 + Ed25519 · Zero-Copy RAM)</p></div>
+    <label class="text-sm text-zinc-200 flex items-center gap-2 px-3.5 py-2 rounded-lg border border-amber-400/45 bg-black/65 cursor-pointer"><input type="checkbox" id="yr" class="accent-amber-400"><span data-i18n="yr_lbl">Pago anual <span class="text-emerald-400 font-mono text-xs">(2 meses sin costo)</span></span></label>
+  </div>
+  <div id="plans" class="grid md:grid-cols-4 gap-4"></div>
+  <div id="advisor" class="kp-adv-compact">
+    <div>
+      <div data-i18n="adv_badge" class="text-xs font-mono uppercase text-emerald-300">Supervisor Local MCP · Modo Sombra Gratuito · Incluido en Sovereign</div>
+      <p data-i18n="adv_s" class="text-sm text-zinc-200 mt-1">Ejecuta <code class="text-emerald-300">npx -y @krypteragp/advisor</code> en tu equipo. Adquiere la licencia anual independiente (Kryptera.lic) o descárgala directo desde el plan Sovereign.</p>
+    </div>
+    <button id="adv_buy" data-i18n="adv_btn" class="kp-cta kp-btn-adv">Comprar Licencia ($224 USD + IVA)</button>
+  </div>
+</section>
+<section id="view-legal" data-view="legal" class="hidden kp-legal-wrap">
+  <div class="kp-legal-hdr">
+    <p data-i18n="leg_k" class="text-xs font-mono text-amber-400 uppercase tracking-widest">Transparencia y Normativa</p>
+    <h2 data-i18n="leg_t" class="kp-legal-title">Privacidad, Términos, Facturación y Contacto</h2>
+  </div>
+  <div id="legal_cards" class="kp-legal-list"></div>
+</section>
+</main>
+<footer class="border-t border-emerald-400/25 py-7 text-center text-xs text-zinc-400 relative z-10 bg-black/70">
+  <a href="#legal" data-nav="legal" data-i18n="f_priv" class="mx-3 hover:text-emerald-400">Privacidad</a>
+  <a href="#legal" data-nav="legal" data-i18n="f_tos" class="mx-3 hover:text-emerald-400">Términos</a>
+  <a href="#legal" data-nav="legal" data-i18n="f_cfdi" class="mx-3 hover:text-emerald-400">Facturación</a>
+  <a href="#legal" data-nav="legal" data-i18n="f_id" class="mx-3 hover:text-emerald-400">Contacto</a>
+  <p class="mt-3 font-mono text-zinc-500">© Kryptera GP Cloud · México</p>
+</footer>
+<script src="/gen3d.js?v=8" defer></script><script src="/app.js?v=8" defer></script></body></html>
