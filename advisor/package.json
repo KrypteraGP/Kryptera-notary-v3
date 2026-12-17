@@ -1,7 +1,7 @@
 {
   "name": "@krypteragp/advisor",
   "version": "1.0.0",
-  "description": "Kryptera Advisor — agente de pre-vuelo zero-install y supervisor de enjambres para MCP. 100% offline, cero dependencias.",
+  "description": "Kryptera Advisor \u2014 agente de pre-vuelo zero-install y supervisor de enjambres para MCP. 100% offline, cero dependencias.",
   "type": "module",
   "bin": {
     "kryptera-advisor": "./cli.js"
@@ -13,6 +13,7 @@
   "files": [
     "cli.js",
     "advisor.js",
+    "ehrkan-membrane.js",
     "i18n.js",
     "sandbox.js",
     "license.js",

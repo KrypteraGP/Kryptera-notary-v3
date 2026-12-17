@@ -5,12 +5,14 @@ COPY package-lock.json tsconfig.json ./
 RUN npm ci --ignore-scripts
 COPY src ./src
 COPY quantum-kit ./quantum-kit
-RUN npx tsc
+RUN npx tsc && echo '{"type":"commonjs"}' > dist/package.json
 
 FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 ENV EHRKAN_REQUIRED=1
+ENV AKORE_REQUIRED=1
+ENV AKORE_MCP_SOCK=/run/akore/mcp.sock
 COPY package.server.json ./package.json
 COPY package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force

@@ -9,6 +9,7 @@ import { createStore } from './state-store.js';
 import { createLicenseProvider } from './license.js';
 import { createSandbox } from './sandbox.js';
 import { resolveLang } from './i18n.js';
+import { createEhrkanMembrane } from './ehrkan-membrane.js';
 
 export const SITE = 'https://krypteragp.com';
 const PENDING_MS = 120_000;      // ventana para confirmar tras un bloqueo
@@ -68,15 +69,38 @@ function blockMessage(tool, v, lang = resolveLang()) {
   ].join('\n');
 }
 
-export function createAdvisor({ store, sandbox, license, lang = resolveLang(), log = createLogger({ quiet: true, lang }) }) {
-  const stats = { inspected: 0, risky: 0, blocked: 0, bypassed: 0 };
+export function createAdvisor({ store, sandbox, license, membrane = createEhrkanMembrane(), lang = resolveLang(), log = createLogger({ quiet: true, lang }) }) {
+  const stats = { inspected: 0, risky: 0, blocked: 0, bypassed: 0, quarantined: 0 };
 
   async function inspect({ tool, args, agentId = 'anon' }) {
     stats.inspected++;
     const a = isPlain(args) ? args : {};
     let shadow = true;
+    let planName = 'shadow';
     try {
-      shadow = license.get().shadowMode;
+      const lic = license.get();
+      shadow = lic.shadowMode;
+      planName = lic.plan ?? 'shadow';
+
+      const mem = membrane.inspectFrame({ tool, args: a, agentId, plan: planName });
+      if (mem.quarantined) {
+        stats.quarantined++;
+        stats.blocked++;
+        const msg = lang === 'es'
+          ? `[Membrana EHRKAN] Llamada puesta en cuarentena (${mem.reason}) en «${tool}».`
+          : `[EHRKAN Membrane] Call quarantined (${mem.reason}) on "${tool}".`;
+        log.warn(msg);
+        return {
+          proceed: false,
+          shadow,
+          quarantined: true,
+          reason: mem.reason,
+          membrane: mem.receipt,
+          risks: [{ code: 'EHRKAN_MEMBRANE_QUARANTINE', severity: 'critical', detail: mem.reason, what_breaks: 'Integridad de sesión y aislamiento de instrucciones.', how_to_improve: 'Elimina inyecciones de prompt o bucles repetitivos.' }],
+          message: msg,
+          arguments: a,
+        };
+      }
 
       // Bypass explícito: solo vale si esa misma llamada fue bloqueada antes por este Advisor.
       if (!shadow && a.confirm === true) {
@@ -90,19 +114,19 @@ export function createAdvisor({ store, sandbox, license, lang = resolveLang(), l
       }
 
       const found = await sandbox.inspect(tool, a, agentId);
-      if (!found.length) return { proceed: true, shadow, risks: [], arguments: a };
+      if (!found.length) return { proceed: true, shadow, membrane: mem.receipt, risks: [], arguments: a };
 
       stats.risky++;
       const v = summarize(found);
       if (shadow) {
         log.shadow(tool, v.risks, v);
-        return { proceed: true, shadow: true, ...v, arguments: a };
+        return { proceed: true, shadow: true, membrane: mem.receipt, ...v, arguments: a };
       }
 
       const { confirm: _c, ...rest } = a;
       await store.set(`pending:${fingerprint(agentId, tool, rest)}`, '1', PENDING_MS);
       stats.blocked++;
-      return { proceed: false, shadow: false, ...v, message: blockMessage(tool, v, lang), arguments: a };
+      return { proceed: false, shadow: false, membrane: mem.receipt, ...v, message: blockMessage(tool, v, lang), arguments: a };
     } catch (e) {
       log.warn(lang === 'es' ? `error interno, se deja pasar la llamada (fail-open): ${e.message}` : `internal error, allowing call through (fail-open): ${e.message}`);
       return { proceed: true, shadow, risks: [], error: true, arguments: a };
@@ -116,7 +140,7 @@ export function createAdvisor({ store, sandbox, license, lang = resolveLang(), l
       : (lang === 'es' ? `Resumen (modo activo): ${stats.inspected} llamadas inspeccionadas, ${stats.blocked} detenidas, ${stats.bypassed} confirmadas.` : `Summary (active mode): ${stats.inspected} calls inspected, ${stats.blocked} blocked, ${stats.bypassed} confirmed.`);
   }
 
-  return { inspect, summary, stats };
+  return { inspect, summary, stats, membrane };
 }
 
 /** Cableado por defecto a partir del entorno. */
