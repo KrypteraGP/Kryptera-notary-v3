@@ -1,29 +1,32 @@
-<!doctype html><html lang="es" data-l="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo — Kryptera GP Cloud · Membrana EHRKAN</title><link rel="icon" href="/assets/kryptera.png"><link rel="stylesheet" href="/assets/s.css"></head><body><header id="h"></header><main class="w">
-<span class="kicker"><span class="es">Laboratorio Interactivo · Membrana EHRKAN + Pulse Protocol</span><span class="en">Interactive Lab · EHRKAN Membrane + Pulse Protocol</span></span>
-<h1><span class="es">Simulador Visual en Tiempo Real (<span class="grn">&lt; 2ms</span>)</span><span class="en">Real-Time Visual Simulator (<span class="grn">&lt; 2ms</span>)</span></h1>
-<p class="sub"><span class="es">Observa cómo cada solicitud atraviesa la <strong>Membrana Postcuántica EHRKAN</strong> en RAM antes de recibir un veredicto determinista firmado.</span><span class="en">Watch every request pass through the <strong>EHRKAN Post-Quantum Membrane</strong> in RAM before receiving a signed deterministic verdict.</span></p>
+<!doctype html><html lang="es" data-l="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo — Kryptera + EHRKAN + Akore MG</title><link rel="icon" href="/assets/kryptera.png"><link rel="stylesheet" href="/assets/s.css?v=4"></head><body><header id="h"></header><main class="w">
+<span class="kicker"><span class="es">Laboratorio Interactivo · 3 Capas Fail-Closed en Tiempo Real</span><span class="en">Interactive Lab · Real-Time 3-Layer Fail-Closed Stack</span></span>
+<h1><span class="es">Simulador Visual (<span class="grn">&lt; 2ms</span> RAM → Kernel)</span><span class="en">Visual Simulator (<span class="grn">&lt; 2ms</span> RAM → Kernel)</span></h1>
+<p class="sub"><span class="es">Observa cada pulso atravesar la <strong>Membrana EHRKAN</strong>, el <strong>Motor Kryptera</strong> y el <strong>Núcleo Kernel Akore MG</strong> antes de emitir un veredicto firmado.</span><span class="en">Watch every pulse traverse the <strong>EHRKAN Membrane</strong>, <strong>Kryptera Engine</strong>, and <strong>Akore MG Kernel Core</strong> before issuing a signed verdict.</span></p>
 <div class="row" style="margin-bottom:1rem">
-  <button type="button" class="btn btn-kp" data-run="ok"><span class="es">1. Pulso limpio (EHRKAN)</span><span class="en">1. Clean pulse (EHRKAN)</span></button>
-  <button type="button" class="btn btn-kp" data-run="loop"><span class="es">2. Bucle 3x &amp; Drift (Start)</span><span class="en">2. 3x Loop &amp; Drift (Start)</span></button>
-  <button type="button" class="btn btn-kp" data-run="col"><span class="es">3. Anti-Secuestro &amp; Oráculo A2A (Scale)</span><span class="en">3. Anti-Hijack &amp; A2A Oracle (Scale)</span></button>
+  <button type="button" class="btn btn-kp" data-run="ok"><span class="es">1. Pulso limpio (3 Capas)</span><span class="en">1. Clean pulse (3 Layers)</span></button>
+  <button type="button" class="btn btn-kp" data-run="loop"><span class="es">2. Bucle 3x (Start)</span><span class="en">2. 3x Loop (Start)</span></button>
+  <button type="button" class="btn btn-kp" data-run="col"><span class="es">3. Oráculo A2A (Scale)</span><span class="en">3. A2A Oracle (Scale)</span></button>
   <button type="button" class="btn btn-kp" data-run="inj"><span class="es">4. Prompt Injection (EHRKAN)</span><span class="en">4. Prompt Injection (EHRKAN)</span></button>
-  <button type="button" class="btn btn-kp" data-run="sov"><span class="es">5. Pasaporte PQC &amp; Advisor (Sovereign)</span><span class="en">5. PQC Passport &amp; Advisor (Sovereign)</span></button>
+  <button type="button" class="btn btn-kp" data-run="akore"><span class="es">5. Cuarentena Kernel Akore MG</span><span class="en">5. Akore MG Kernel Quarantine</span></button>
+  <button type="button" class="btn btn-kp" data-run="sov"><span class="es">6. Pasaporte PQC (Sovereign)</span><span class="en">6. PQC Passport (Sovereign)</span></button>
   <button id="rs" type="button" class="pill">Reset</button>
 </div>
 <div class="sim-stage">
-  <div id="sn-agent" class="snode"><strong>AI AGENT</strong><div style="font-size:.78rem;color:var(--mut)">Tool Call JSON</div></div>
+  <div id="sn-agent" class="snode"><strong>AI AGENT</strong><div style="font-size:.76rem;color:var(--mut)">MCP / Tool JSON</div></div>
   <div id="sw-1" class="sim-wire"></div>
-  <div id="sn-ehrkan" class="snode ehrkan-core"><strong class="grn">EHRKAN MEMBRANE</strong><div id="sn-ehrkan-sub" style="font-size:.78rem;color:#a7f3d0">ML-DSA-65 · Zero-Copy RAM</div></div>
+  <div id="sn-ehrkan" class="snode ehrkan-core"><strong class="grn">01 · EHRKAN</strong><div id="sn-ehrkan-sub" style="font-size:.76rem;color:#a7f3d0">ML-DSA-65 · RAM</div></div>
   <div id="sw-2" class="sim-wire"></div>
-  <div id="sn-pulse" class="snode"><strong class="blu">PULSE ENGINE</strong><div id="sn-pulse-sub" style="font-size:.78rem;color:var(--mut)">BLAKE3 · Ed25519</div></div>
+  <div id="sn-pulse" class="snode"><strong class="blu">02 · KRYPTERA</strong><div id="sn-pulse-sub" style="font-size:.76rem;color:var(--mut)">BLAKE3 · Ed25519</div></div>
   <div id="sw-3" class="sim-wire"></div>
-  <div id="sn-verdict" class="snode"><strong id="sn-verdict-t">VERDICT</strong><div id="sn-verdict-sub" style="font-size:.78rem;color:var(--mut)">Esperando pulso...</div></div>
+  <div id="sn-akore" class="snode ehrkan-core"><strong class="grn">03 · AKORE MG</strong><div id="sn-akore-sub" style="font-size:.76rem;color:#a7f3d0">Landlock · AF_UNIX</div></div>
+  <div id="sw-4" class="sim-wire"></div>
+  <div id="sn-verdict" class="snode"><strong id="sn-verdict-t">VERDICT</strong><div id="sn-verdict-sub" style="font-size:.76rem;color:var(--mut)">Esperando pulso...</div></div>
 </div>
 <div class="hud"><span id="hud-step">ESTADO: LISTO PARA SIMULAR</span><span id="hud-lat">LATENCIA RAM: -- ms · DISCO: 0 BYTES</span></div>
 <pre id="sbx_out" style="margin-top:1rem">// Selecciona un escenario arriba para ver el flujo en tiempo real...</pre>
 <section class="sec">
-  <div class="row" style="justify-content:space-between;margin-bottom:.75rem"><h2><span class="es">Integración en vivo</span><span class="en">Live Integration</span></h2><button id="cp_code" type="button" class="pill"><span class="es">Copiar código</span><span class="en">Copy code</span></button></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:.75rem"><h2><span class="es">Integración &amp; Operación Akore MG</span><span class="en">Integration &amp; Akore MG Ops</span></h2><button id="cp_code" type="button" class="pill"><span class="es">Copiar código</span><span class="en">Copy code</span></button></div>
   <div id="tabs" class="tabs"></div>
   <pre id="code"></pre>
 </section>
-</main><footer id="f"></footer><script src="/assets/s.js"></script></body></html>
+</main><footer id="f"></footer><script src="/assets/s.js?v=4"></script></body></html>
