@@ -19,3 +19,7 @@ src/
 public/
 .dockerignore
 demo-video.mjs
+
+Dockerfile
+docker-compose.yml
+package.server.json
